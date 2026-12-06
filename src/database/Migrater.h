@@ -1,5 +1,5 @@
 #pragma once
-#include <QVector>
+#include <QList>
 
 class Database;
 
@@ -23,5 +23,5 @@ private:
     void migration20260413() const;
 
     Database* m_db = nullptr;
-    QVector<Migration> m_migrations;
+    QList<Migration> m_migrations;
 };
