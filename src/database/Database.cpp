@@ -245,7 +245,11 @@ QString Database::lastErrorCode() const {
 
 QSqlQuery Database::exec(const QString& sql, const QVariantMap& params) const {
     QSqlQuery query;
-    query.prepare(sql);
+
+    if (!query.prepare(sql)) {
+        qCritical().noquote() << "SQL prepare error:" << query.lastError();
+        return QSqlQuery();
+    }
 
     for (auto [key, value] : params.asKeyValueRange()) {
         query.bindValue(":" + key, value);
@@ -255,7 +259,7 @@ QSqlQuery Database::exec(const QString& sql, const QVariantMap& params) const {
     m_lastErrorCode = query.lastError().nativeErrorCode();
 
     if (!success) {
-        qCritical().noquote() << "SQL error:" << query.lastError();
+        qCritical().noquote() << "SQL exec error:" << query.lastError();
         return QSqlQuery();
     }
 
