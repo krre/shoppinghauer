@@ -1,5 +1,5 @@
 #include "Database.h"
-#include "Migrater.h"
+#include "Migrator.h"
 #include "src/core/Application.h"
 #include <QStandardPaths>
 #include <QSqlQuery>
@@ -28,7 +28,7 @@ bool Database::open() {
 
     qInfo().noquote() << "Database opened:" << dbPath;
 
-    Migrater migrater(this);
+    Migrator migrater(this);
     migrater.run();
 
     return true;

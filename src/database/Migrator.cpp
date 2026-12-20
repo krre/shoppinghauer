@@ -1,18 +1,18 @@
-#include "Migrater.h"
+#include "Migrator.h"
 #include "Database.h"
 #include <QSqlQuery>
 
 #define MIGRATION(ver) \
     m_migrations.append({ ver, [this] { migration##ver(); } })
 
-Migrater::Migrater(Database* db) : m_db(db) {
+Migrator::Migrator(Database* db) : m_db(db) {
     MIGRATION(20250415);
     MIGRATION(20250618);
     MIGRATION(20250811);
     MIGRATION(20260413);
 }
 
-void Migrater::run() const {
+void Migrator::run() const {
     int dbVersion = version();
     const int latestVersion = m_migrations.last().version;
 
@@ -33,7 +33,7 @@ void Migrater::run() const {
     }
 }
 
-int Migrater::version() const {
+int Migrator::version() const {
     if (!m_db->db().tables().contains("meta")) {
         return 0;
     }
@@ -42,11 +42,11 @@ int Migrater::version() const {
     return query.first() ? query.value("version").toInt() : 0;
 }
 
-void Migrater::setVersion(int version) const {
+void Migrator::setVersion(int version) const {
     m_db->exec("UPDATE meta SET version = :version", { { "version", version } });
 }
 
-void Migrater::migration20250415() const {
+void Migrator::migration20250415() const {
     m_db->exec(R"(
         CREATE TABLE meta(
             version INTEGER
@@ -84,16 +84,16 @@ void Migrater::migration20250415() const {
     m_db->exec("CREATE INDEX idx_shoppings_shopping_list_id ON shoppings(shopping_list_id)");
 }
 
-void Migrater::migration20250618() const {
+void Migrator::migration20250618() const {
     m_db->exec("ALTER TABLE products ADD COLUMN is_archived BOOLEAN NOT NULL DEFAULT 0");
     m_db->exec("CREATE INDEX idx_products_is_archived ON products(is_archived)");
 }
 
-void Migrater::migration20250811() const {
+void Migrator::migration20250811() const {
     m_db->exec("ALTER TABLE shoppings RENAME COLUMN count TO amount");
 }
 
-void Migrater::migration20260413() const {
+void Migrator::migration20260413() const {
     m_db->exec(R"(
         CREATE TABLE templates(
             id INTEGER PRIMARY KEY AUTOINCREMENT,
