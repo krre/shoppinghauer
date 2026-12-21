@@ -28,8 +28,8 @@ bool Database::open() {
 
     qInfo().noquote() << "Database opened:" << dbPath;
 
-    Migrator migrater(this);
-    migrater.run();
+    Migrator migrator(this);
+    migrator.run();
 
     return true;
 }
