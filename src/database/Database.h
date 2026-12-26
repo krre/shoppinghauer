@@ -52,6 +52,6 @@ private:
     QVariantList queryToList(QSqlQuery* query) const;
 
     QSqlDatabase m_db;
-    QString dbPath;
+    QString m_dbPath;
     mutable QString m_lastErrorCode;
 };

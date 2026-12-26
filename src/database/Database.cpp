@@ -15,8 +15,8 @@ void Database::init() {
     const QString directory = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
     QDir().mkpath(directory);
 
-    dbPath = directory + "/data.db";
-    m_db.setDatabaseName(dbPath);
+    m_dbPath = directory + "/data.db";
+    m_db.setDatabaseName(m_dbPath);
     open();
 }
 
@@ -26,7 +26,7 @@ bool Database::open() {
         return false;
     }
 
-    qInfo().noquote() << "Database opened:" << dbPath;
+    qInfo().noquote() << "Database opened:" << m_dbPath;
 
     Migrator migrator(this);
     migrator.run();
@@ -217,7 +217,7 @@ QString Database::exportFile() {
     QString exportPath = QStandardPaths::writableLocation(QStandardPaths::DownloadLocation) + QString("/%1.db").arg(Application::Name);
     if (QFile::exists(exportPath)) QFile::remove(exportPath);
 
-    if (QFile::copy(dbPath, exportPath)) {
+    if (QFile::copy(m_dbPath, exportPath)) {
         qInfo().noquote() << "Database exported:" << exportPath;
         return exportPath;
     }
@@ -230,9 +230,9 @@ bool Database::importFile(const QString& filePath) {
 
     m_db.close();
 
-    QFile::remove(dbPath);
+    QFile::remove(m_dbPath);
 
-    if (QFile::copy(filePath, dbPath)) {
+    if (QFile::copy(filePath, m_dbPath)) {
         return open();
     }
 
