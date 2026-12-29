@@ -43,7 +43,7 @@ NamedPage {
         onButtonClicked: function (button, role) {
             if (button === MessageDialog.No) return
 
-            database.removeShoppingList(shoppingListsModel.get(contextMenu.index).id)
+            database.deleteShoppingList(shoppingListsModel.get(contextMenu.index).id)
             shoppingListsModel.remove(contextMenu.index)
         }
     }

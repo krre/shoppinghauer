@@ -42,7 +42,7 @@ NamedPage {
         onButtonClicked: function (button, role) {
             if (button === MessageDialog.No) return
 
-            database.removeTemplate(templatesModel.get(contextMenu.index).id)
+            database.deleteTemplate(templatesModel.get(contextMenu.index).id)
             templatesModel.remove(contextMenu.index)
         }
     }

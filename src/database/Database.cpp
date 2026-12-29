@@ -64,7 +64,7 @@ QVariantMap Database::shoppingList(int id) const {
     return queryToMap(&query);
 }
 
-void Database::removeShoppingList(int id) {
+void Database::deleteShoppingList(int id) {
     exec("DELETE FROM shopping_lists WHERE id = :id", { { "id", id } });
 }
 
@@ -105,7 +105,7 @@ QVariantMap Database::product(int id) const {
     return queryToMap(&query);
 }
 
-void Database::removeProduct(int id) {
+void Database::deleteProduct(int id) {
     exec("DELETE FROM products WHERE id = :id", { { "id", id } });
 }
 
@@ -141,7 +141,7 @@ void Database::insertShoppings(int shoppingListId, const QVariantList& productId
     }
 }
 
-void Database::removeShopping(int id) {
+void Database::deleteShopping(int id) {
     exec("DELETE FROM shoppings WHERE id = :id", { { "id", id } });
 }
 
@@ -182,7 +182,7 @@ QVariantMap Database::templateRecord(int id) {
     return queryToMap(&query);
 }
 
-void Database::removeTemplate(int id) {
+void Database::deleteTemplate(int id) {
     exec("DELETE FROM templates WHERE id = :id", { { "id", id } });
 }
 
@@ -209,7 +209,7 @@ void Database::insertTemplateProducts(int templateId, const QVariantList& produc
     }
 }
 
-void Database::removeTemplateProduct(int id) {
+void Database::deleteTemplateProduct(int id) {
     exec("DELETE FROM template_products WHERE id = :id", { { "id", id } });
 }
 

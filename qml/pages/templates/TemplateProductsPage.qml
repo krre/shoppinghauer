@@ -51,7 +51,7 @@ NamedPage {
         onButtonClicked: function (button, role) {
             if (button === MessageDialog.No) return
 
-            database.removeTemplateProduct(templateProductsModel.get(contextMenu.index).id)
+            database.deleteTemplateProduct(templateProductsModel.get(contextMenu.index).id)
             templateProductsModel.remove(contextMenu.index)
         }
     }
